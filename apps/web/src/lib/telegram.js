@@ -17,8 +17,8 @@ export function initTelegram() {
   try {
     wa.ready();
     wa.expand();
-    wa.setHeaderColor?.('#0b1020');
-    wa.setBackgroundColor?.('#0b1020');
+    wa.setHeaderColor?.('#0d0d0f');
+    wa.setBackgroundColor?.('#0d0d0f');
   } catch { /* старые клиенты Telegram */ }
   document.documentElement.classList.add('in-telegram');
   return true;
