@@ -6,16 +6,13 @@ import { getTelegram } from '../lib/telegram.js';
 const I18nContext = createContext(null);
 const STORAGE_KEY = 'mqav.lang';
 
-// Язык по умолчанию: сохранённый выбор → язык Telegram → язык браузера → русский.
+// Язык по умолчанию — русский. Иначе: сохранённый выбор игрока → язык Telegram (если hy/en).
+// Язык браузера не учитывается намеренно: основная аудитория говорит по-русски.
 export function detectLanguage() {
   const saved = storage.get(STORAGE_KEY);
   if (LANGS.includes(saved)) return saved;
-  const tg = getTelegram()?.initDataUnsafe?.user?.language_code;
-  const nav = typeof navigator !== 'undefined' ? navigator.language : '';
-  for (const code of [tg, nav]) {
-    const short = String(code || '').slice(0, 2).toLowerCase();
-    if (LANGS.includes(short)) return short;
-  }
+  const tg = String(getTelegram()?.initDataUnsafe?.user?.language_code || '').slice(0, 2).toLowerCase();
+  if (LANGS.includes(tg)) return tg;
   return 'ru';
 }
 

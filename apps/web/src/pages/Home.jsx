@@ -1,41 +1,79 @@
+import { useState } from 'react';
 import { useI18n } from '../i18n/I18nProvider.jsx';
-import { config } from '../config.js';
-import { ModeCard } from '../components/ModeCard.jsx';
-import { ServerStatus } from '../components/ServerStatus.jsx';
+import { useDemo } from '../demo/DemoStore.jsx';
+import { ONLINE_PLAYERS } from '../demo/data.js';
 import { Logo } from '../components/Logo.jsx';
+import { Avatar } from '../components/Avatar.jsx';
+import { Icon } from '../components/Icon.jsx';
+import { Balance, SectionHead, DemoBadge, fmt } from '../components/ui.jsx';
+import { RoomCard, CreateRoomModal } from '../components/RoomCard.jsx';
+import { ServerStatus } from '../components/ServerStatus.jsx';
 
-const ICONS = {
-  mafia: <svg viewBox="1 5 22 14" width="30" height="30"><path fill="currentColor" d="M4 15c3-1 5-1.5 8-1.5s5 .5 8 1.5l-1.2-6.4A2 2 0 0 0 16.8 7H7.2a2 2 0 0 0-2 1.6zM2 16.5c4-1.4 6.8-2 10-2s6 .6 10 2v1.2c-4-1.2-7-1.7-10-1.7s-6 .5-10 1.7z" /></svg>,
-  durak: <svg viewBox="0 0 24 24" width="26" height="26"><rect x="3" y="5" width="11" height="15" rx="2" fill="none" stroke="currentColor" strokeWidth="1.8" transform="rotate(-8 8 12)" /><rect x="9" y="4" width="11" height="15" rx="2" fill="currentColor" opacity=".9" transform="rotate(8 15 11)" /></svg>,
-  match3: <svg viewBox="0 0 24 24" width="26" height="26"><circle cx="6" cy="12" r="3.2" fill="currentColor" /><path d="M12 8.6l3.2 3.4-3.2 3.4-3.2-3.4z" fill="currentColor" /><rect x="15.2" y="8.8" width="6.4" height="6.4" rx="1.6" fill="currentColor" /></svg>,
-};
+export function quickRoom(rooms) {
+  return rooms.find((r) => r.status === 'waiting' && !r.vip && r.players < r.max) || rooms[0];
+}
 
 export function Home({ serverStatus }) {
   const { t } = useI18n();
+  const { profile, rooms, vip, notify } = useDemo();
+  const [creating, setCreating] = useState(false);
+  const winrate = Math.round((profile.stats.wins / Math.max(1, profile.stats.games)) * 100);
+
   return (
     <main className="page home">
-      <section className="hero">
-        <div className="hero__glow" aria-hidden="true" />
-        <span className="badge">{t('app.badge')}</span>
-        <div className="hero__logo"><Logo size={88} /></div>
-        <h1 className="hero__title">Mafia <span>QAV</span> <small>2.0</small></h1>
-        <p className="hero__tagline">{t('app.tagline')}</p>
-        <div className="hero__actions">
-          <a className="btn btn--primary" href={config.links.currentGame} target="_blank" rel="noopener noreferrer">{t('app.playNow')}</a>
-          <a className="btn btn--ghost" href={config.links.telegramBot} target="_blank" rel="noopener noreferrer">{t('app.openTelegram')}</a>
+      <section className="hero-card">
+        <div className="hero-card__brand">
+          <Logo size={56} />
+          <div>
+            <h1 className="hero-card__title">Mafia <span>QAV</span> <small>2.0</small></h1>
+            <p className="muted">{t('home.tagline')}</p>
+          </div>
+          <DemoBadge />
         </div>
-        <p className="hero__note">{t('app.note')}</p>
-        <ServerStatus status={serverStatus} />
+
+        <a className="player-card" href="#/profile" aria-label={t('nav.profile')}>
+          <Avatar name={profile.name} size={56} vip={vip} status="online" />
+          <div className="player-card__info">
+            <div className="player-card__name">{profile.name}{vip && <Icon name="crown" size={16} />}</div>
+            <div className="player-card__sub">{t('profile.level')} {profile.level} · <Icon name="trophy" size={14} /> {fmt(profile.rating)} · {winrate}% {t('profile.winrateShort')}</div>
+            <div className="xp"><span style={{ width: Math.round((profile.xp / profile.xpNext) * 100) + '%' }} /></div>
+          </div>
+        </a>
+        <Balance coins={profile.coins} diamonds={profile.diamonds} />
+
+        <div className="hero-card__actions">
+          <a className="btn btn--primary btn--lg" href={'#/room/' + quickRoom(rooms).id}><Icon name="play" />{t('home.play')}</a>
+          <button className="btn btn--outline btn--lg" type="button" onClick={() => setCreating(true)}><Icon name="plus" />{t('home.create')}</button>
+        </div>
       </section>
 
-      <section className="modes" aria-labelledby="modes-title">
-        <h2 id="modes-title" className="section-title">{t('modes.title')}</h2>
-        <div className="modes__grid">
-          <ModeCard icon={ICONS.mafia} title={t('modes.mafia')} desc={t('modes.mafia.desc')} />
-          <ModeCard icon={ICONS.durak} title={t('modes.durak')} desc={t('modes.durak.desc')} />
-          <ModeCard icon={ICONS.match3} title={t('modes.match3')} desc={t('modes.match3.desc')} />
-        </div>
-      </section>
+      <div className="home__grid">
+        <section aria-labelledby="rooms-title">
+          <SectionHead title={<span id="rooms-title">{t('home.rooms')}</span>} action={<a className="link" href="#/rooms">{t('common.all')}</a>} />
+          <div className="room-list">
+            {rooms.slice(0, 4).map((r) => <RoomCard key={r.id} room={r} />)}
+          </div>
+        </section>
+
+        <section aria-labelledby="online-title">
+          <SectionHead title={<span id="online-title">{t('home.online')} <span className="count">{ONLINE_PLAYERS.length}</span></span>} />
+          <ul className="online-list">
+            {ONLINE_PLAYERS.map((p) => (
+              <li key={p.id} className="online-item">
+                <Avatar name={p.name} size={40} vip={p.vip} status={p.status === 'playing' ? 'busy' : 'online'} />
+                <div className="online-item__info">
+                  <b>{p.name}</b>
+                  <span className="muted">{t(p.status === 'playing' ? 'online.playing' : 'online.lobby')} · {fmt(p.rating)}</span>
+                </div>
+                <button type="button" className="btn btn--sm btn--ghost" onClick={() => notify(t('online.invited').replace('{name}', p.name), 'success')}>{t('online.invite')}</button>
+              </li>
+            ))}
+          </ul>
+          <div className="server-line"><ServerStatus status={serverStatus} /></div>
+        </section>
+      </div>
+
+      <CreateRoomModal open={creating} onClose={() => setCreating(false)} />
     </main>
   );
 }

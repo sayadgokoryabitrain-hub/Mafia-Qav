@@ -16,3 +16,14 @@ export function useHashRoute() {
   }, []);
   return route;
 }
+
+// '/room/r-1' → { name: 'room', params: { id: 'r-1' } }
+export function matchRoute(path) {
+  const parts = String(path || '/').split('?')[0].split('/').filter(Boolean).map((p) => { try { return decodeURIComponent(p); } catch { return p; } });
+  if (!parts.length) return { name: 'home', params: {} };
+  const [head, arg] = parts;
+  if (head === 'room' && arg) return { name: 'room', params: { id: arg } };
+  if (head === 'shop') return { name: 'shop', params: { category: arg || 'coins' } };
+  if (['rooms', 'profile', 'lab'].includes(head)) return { name: head, params: {} };
+  return { name: 'notFound', params: {} };
+}
