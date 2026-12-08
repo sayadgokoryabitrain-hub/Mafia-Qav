@@ -2,7 +2,7 @@
 // Хранилище состояния комнат.
 // FileStore — для прототипа и локальной разработки. В тестовой/рабочей среде
 // заменяется на PgStore с тем же интерфейсом (см. database/schema/001_init.sql).
-// Интерфейс: loadRooms() → [state], saveRoom(state), appendEvent(roomId, event), deleteRoom(id)
+// Интерфейс: loadRooms() → [state], createRoom(state), commit(state, { prevSeq, action, at }), close()
 const fs = require('fs');
 const path = require('path');
 
@@ -33,6 +33,22 @@ class FileStore {
     try { fs.writeSync(fd, JSON.stringify(state)); fs.fsyncSync(fd); } finally { fs.closeSync(fd); }
     fs.renameSync(tmp, file);
   }
+
+  async createRoom(state) { return this.saveRoom(state); }
+
+  async loadRoom(id) {
+    const f = path.join(this.dir, safe(id) + '.json');
+    return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : null;
+  }
+
+  // Снимок + запись в журнал. Файловое хранилище — только для разработки и тестов
+  // (один процесс), поэтому проверка prevSeq здесь не нужна.
+  async commit(state, { action, at }) {
+    await this.saveRoom(state);
+    await this.appendEvent(state.id, { t: at, seq: state.seq, action });
+  }
+
+  async close() {}
 
   // Журнал принятых действий (append-only) — для разбора споров и восстановления.
   async appendEvent(roomId, event) {

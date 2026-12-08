@@ -79,7 +79,7 @@ test('сбой записи в хранилище не меняет состоя
   const hub = new RoomHub({ store });
   await hub.init();
   const st = await hub.createRoom();
-  store.saveRoom = async () => { throw new Error('disk full'); };
+  store.commit = async () => { throw new Error('disk full'); };
   await assert.rejects(hub.dispatch(st.id, { id: 'j', type: 'join', by: 'p1' }));
   assert.equal(hub.get(st.id).players.length, 0);
   await hub.stop();
