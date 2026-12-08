@@ -26,6 +26,15 @@
 
 `PORT` Railway задаёт сам. Секреты — только здесь, никогда в GitHub и никогда во frontend.
 
+## Настройки Vercel (сайт, `apps/web`)
+
+- **Root Directory: `apps/web`** (Settings → Build and Deployment → Root Directory).
+- Framework Preset: **Vite** (определяется сам; задан и в `apps/web/vercel.json`).
+- Install Command: `npm install`; Build Command: `npm run build`; Output Directory: `dist`.
+- Production Branch: `main`. Пока код не слит в `main`, production показывает 404 — это ожидаемо;
+  сайт виден в Preview-деплоях веток и pull request'ов.
+- Переменные: `VITE_REALTIME_URL`, `VITE_ENABLE_LAB` (см. `apps/web/README.md`) — отдельно для Preview и Production.
+
 ## Настройки сервиса Railway (вручную в панели)
 
 - Root Directory: `apps/realtime`; Start Command: `npm start`.
@@ -72,5 +81,5 @@
 
 1. Neon: проект `mafia-qav`, ветки `production` и `preview`; применить `database/schema/001_init.sql` в обеих.
 2. Railway: проект `mafia-qav`, сервис `realtime` из репозитория, окружения `production` и `preview`, переменные из таблицы выше.
-3. Vercel: проект `MAFIA-QAV-WEB` — на этапе 5b, когда появится `apps/web`.
+3. Vercel: проект уже подключён к репозиторию; Root Directory `apps/web` (см. выше).
 4. Проверка: `/health` в обоих окружениях; затем план тестирования WebSocket из `IMPLEMENTATION_PLAN.md` на `preview`.

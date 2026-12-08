@@ -22,6 +22,26 @@ jobs:
         working-directory: database/migrations
         run: node --test
 
+  web:
+    name: web (тесты + сборка Vite)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-audit --no-fund
+      - run: npm test
+      - run: npm run build
+      - name: Проверка результата сборки
+        run: |
+          test -f dist/index.html
+          ls dist/assets/*.js dist/assets/*.css
+          ! grep -rE "DATABASE_URL|BOT_TOKEN|CRYPTO_PAY" dist   # секреты не должны попасть в сборку
+
   database:
     name: Postgres (схема + интеграционные тесты)
     runs-on: ubuntu-latest
