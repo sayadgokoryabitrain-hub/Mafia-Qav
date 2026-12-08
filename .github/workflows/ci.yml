@@ -6,6 +6,7 @@ on:
 
 jobs:
   realtime:
+    name: realtime (без базы)
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -15,9 +16,34 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - run: npm install --no-audit --no-fund
       - run: node --test
+      - name: Тест отчёта о совпадениях аккаунтов
+        working-directory: database/migrations
+        run: node --test
+
+  web:
+    name: web (тесты + сборка Vite)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-audit --no-fund
+      - run: npm test
+      - run: npm run build
+      - name: Проверка результата сборки
+        run: |
+          test -f dist/index.html
+          ls dist/assets/*.js dist/assets/*.css
+          ! grep -rE "DATABASE_URL|BOT_TOKEN|CRYPTO_PAY" dist   # секреты не должны попасть в сборку
 
   database:
+    name: Postgres (схема + интеграционные тесты)
     runs-on: ubuntu-latest
     services:
       postgres:
@@ -27,11 +53,31 @@ jobs:
         ports: ["5432:5432"]
         options: >-
           --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      PGPASSWORD: test
+      DATABASE_URL: postgres://postgres:test@localhost:5432/postgres
     steps:
       - uses: actions/checkout@v4
-      - name: Применить схему и проверить защиту от двойного начисления
-        env:
-          PGPASSWORD: test
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Применить схему
+        run: psql -h localhost -U postgres -v ON_ERROR_STOP=1 -f database/schema/001_init.sql
+      - name: Проверки схемы (двойное начисление, минус, журнал)
+        run: psql -h localhost -U postgres -v ON_ERROR_STOP=1 -f database/schema/test_001.sql
+      - name: Интеграционные тесты realtime + Postgres
+        working-directory: apps/realtime
         run: |
-          psql -h localhost -U postgres -v ON_ERROR_STOP=1 -f database/schema/001_init.sql
-          psql -h localhost -U postgres -v ON_ERROR_STOP=1 -f database/schema/test_001.sql
+          npm install --no-audit --no-fund
+          node --test
+
+  secrets:
+    name: Проверка на секреты
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

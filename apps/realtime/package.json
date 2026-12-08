@@ -1,13 +1,16 @@
 {
   "name": "mafia-qav-realtime",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
-  "description": "Mafia QAV — realtime-сервер (прототип, этап 4)",
+  "description": "Mafia QAV — realtime-сервер (прототип)",
   "main": "src/server.js",
   "scripts": {
     "start": "node src/server.js",
-    "dev": "set ALLOW_DEV_AUTH=1&& set APP_ENV=dev&& node src/server.js",
     "test": "node --test"
   },
-  "engines": { "node": ">=22" }
+  "engines": { "node": ">=22" },
+  "dependencies": {
+    "pg": "^8.13.0",
+    "ws": "^8.18.0"
+  }
 }

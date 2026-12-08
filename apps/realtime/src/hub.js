@@ -31,7 +31,7 @@ class RoomHub {
   async createRoom(settings) {
     const id = 'r' + crypto.randomBytes(5).toString('hex');
     const st = createRoom(id, settings, this.now());
-    await this.store.saveRoom(st);
+    await this.store.createRoom(st);
     this.rooms.set(id, st);
     return st;
   }
@@ -52,8 +52,19 @@ class RoomHub {
     if (!st) return { ok: false, error: 'no_room' };
     const res = apply(st, action, this.now());
     if (!res.changed) return res;
-    await this.store.saveRoom(res.state);   // при ошибке исключение — изменение не применяется
-    await this.store.appendEvent(roomId, { t: this.now(), seq: res.state.seq, action });
+    // Состояние и принятое действие сохраняются атомарно (в Postgres — одной транзакцией
+    // с проверкой, что seq в базе не изменился). При ошибке исключение — изменение не применяется.
+    try {
+      await this.store.commit(res.state, { prevSeq: st.seq, action, at: this.now() });
+    } catch (e) {
+      if (e.code !== 'ROOM_CONFLICT') throw e;
+      // Комнату изменил кто-то другой (при одном инстансе такого быть не должно).
+      // Не применяем изменение, перечитываем актуальное состояние из базы.
+      const fresh = this.store.loadRoom ? await this.store.loadRoom(roomId) : null;
+      if (fresh) { this.rooms.set(roomId, fresh); this.schedule(fresh); }
+      this.log('конфликт версии комнаты ' + roomId + ', состояние перечитано');
+      return { ok: false, changed: false, error: 'conflict', state: fresh || st };
+    }
     this.rooms.set(roomId, res.state);
     this.schedule(res.state);
     this.onRoomChanged(res.state);
