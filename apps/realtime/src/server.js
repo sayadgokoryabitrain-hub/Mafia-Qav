@@ -51,7 +51,8 @@ async function startServer({ port = 0, dataDir, env = process.env, log = console
 
   const server = http.createServer((req, res) => {
     if (req.url === '/health') {
-      res.writeHead(200, { 'Content-Type': 'application/json' });
+      // CORS: сайт на Vercel показывает индикатор «сервер онлайн». Данные не секретные.
+      res.writeHead(200, { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*', 'Cache-Control': 'no-store' });
       // 200 и в режиме ожидания: процесс жив, Railway может переключить трафик, после чего
       // старый процесс получит SIGTERM, отпустит замок, и этот перейдёт в 'ready'.
       return res.end(JSON.stringify({ ok: true, status, env: env.APP_ENV || 'dev', rooms: hub.rooms.size, connections: wsServer.clients(), uptime: Math.round(process.uptime()) }));
