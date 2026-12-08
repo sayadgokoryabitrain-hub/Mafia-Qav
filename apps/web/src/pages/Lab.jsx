@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
 import { useI18n } from '../i18n/I18nProvider.jsx';
-import { config } from '../config.js';
 import { createRealtimeClient, newActionId, STATUS } from '../lib/realtime.js';
 import { ServerStatus } from '../components/ServerStatus.jsx';
 import { storage } from '../lib/storage.js';
@@ -8,9 +7,9 @@ import { storage } from '../lib/storage.js';
 // Служебная страница для проверки realtime-сервера с телефона и компьютера (этап 4):
 // подключение, создание комнаты, вход, старт, переподключение. Только для Preview —
 // работает с dev-входом сервера (ALLOW_DEV_AUTH=1), который запрещён в production.
-export function Lab({ WebSocketImpl }) {
+export function Lab({ realtimeUrl = '', WebSocketImpl }) {
   const { t } = useI18n();
-  const [url, setUrl] = useState(config.realtimeUrl);
+  const [url, setUrl] = useState(realtimeUrl);
   const [devId, setDevId] = useState(() => storage.get('mqav.devId') || 'dev_' + Math.random().toString(36).slice(2, 8));
   const [status, setStatus] = useState(null);
   const [roomId, setRoomId] = useState('');

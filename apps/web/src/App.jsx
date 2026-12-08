@@ -15,7 +15,7 @@ function Shell({ config, WebSocketImpl, fetchImpl }) {
   const status = useServerHealth(route === '/' ? config.realtimeUrl : '', { fetchImpl });
 
   let page;
-  if (route === '/lab') page = config.enableLab ? <Lab WebSocketImpl={WebSocketImpl} /> : <main className="page"><p className="muted">{t('lab.disabled')}</p></main>;
+  if (route === '/lab') page = config.enableLab ? <Lab realtimeUrl={config.realtimeUrl} WebSocketImpl={WebSocketImpl} /> : <main className="page"><p className="muted">{t('lab.disabled')}</p></main>;
   else page = <Home serverStatus={status} />;
 
   return (
