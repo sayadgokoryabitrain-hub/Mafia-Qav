@@ -13,7 +13,6 @@ upload_secret.txt
 mafia_qav_data.json
 mafia_qav_stats.json
 *.bad-*
-backups/
 franchise/
 mafia_cup/data/
 
@@ -21,11 +20,7 @@ mafia_cup/data/
 __pycache__/
 *.pyc
 bot.lock
-*.bak
 *.log
 node_modules/
-tools/cloudflared.exe
-Claude outputs/
-
 reports/
-*.before-*
+db_*.json

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#070b1a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Mafia QAV">
+  <title>Mafia QAV — мафия с камерами</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon-192.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css?v=20261205c">
+  <link rel="stylesheet" href="feed.css?v=20261209x">
+  <link rel="stylesheet" href="kings.css?v=20261209q">
+  <link rel="stylesheet" href="blot.css?v=20261213d">
+  <link rel="stylesheet" href="host.css?v=20261213e">
+  <link rel="stylesheet" href="extra.css?v=20261213f">
+</head>
+<body>
+  <canvas id="snow"></canvas>
+  <div id="app"><div class="splash"><div id="splashLogo"></div><div class="muted">Подключение…</div></div></div>
+  <div id="toast"></div>
+  <div id="modal" class="hidden"></div>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script src="i18n.js?v=20261213f"></script>
+  <script src="art.js?v=20261205c"></script>
+  <script>document.getElementById('splashLogo').innerHTML = ART.logo(240);</script>
+  <script src="tutorial.js?v=20261210a"></script>
+  <script src="app.js?v=20261213e"></script>
+  <script src="social.js?v=20261205c"></script>
+  <script src="durak.js?v=20261213b"></script>
+  <script src="blot.js?v=20261213d"></script>
+  <script src="match3.js?v=20261213b"></script>
+  <script src="frames2.js?v=20261209s"></script>
+  <script src="feed.js?v=20261209z"></script>
+  <script src="kings.js?v=20261209q"></script>
+  <script src="extra.js?v=20261213f"></script>
+  <script src="admin2.js?v=1"></script>
+  <script src="perf.js?v=1"></script>
+  <script src="beta-notice.js?v=20261209a"></script>
+</body>
+</html>
