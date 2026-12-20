@@ -1,0 +1,74 @@
+/* ===== Mafia QAV — ёлка v2, рынок, конструктор рамок, оформление стола ===== */
+
+/* меню «Мини-игры»: у карточки без своего фона браузер рисовал белую кнопку — текст не был виден */
+.mini-card { background: linear-gradient(135deg, #1a2242, #121833); color: var(--text, #fff); -webkit-appearance: none; appearance: none; }
+.mini-card.bc { background: linear-gradient(135deg, #4a0f1c, #7a1a2c 55%, #2a0a12); border-color: #c0394f; }
+.mini-card b { color: #fff; } .mini-card span { color: #e4e8f5cc; }
+
+/* ёлка */
+.tg-bar { height: 8px; border-radius: 5px; background: #ffffff1a; overflow: hidden; margin: 6px 0 3px; width: 190px; max-width: 52vw; }
+.tg-bar i { display: block; height: 100%; background: linear-gradient(90deg, #3ccf7a, #f2c14e); border-radius: inherit; }
+.tg-actions { margin: 10px 0 0; } .tg-actions .btn { flex: 1; min-height: 46px; }
+.tg-stage { overflow-x: auto; }
+.tg-stage .tree-svg { max-width: 100%; height: auto; }
+.tg-inv .gift-cell { position: relative; }
+.tg-inv .gift-cell.can-up { box-shadow: 0 0 0 2px #3ccf7a88; }
+.up-badge { position: absolute; top: 4px; right: 6px; background: #3ccf7a; color: #04220f; font-weight: 900; border-radius: 9px; padding: 0 5px; font-size: 11px; }
+.tg-pal { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+.tg-col { width: 40px; height: 40px; border-radius: 50%; border: 2px solid #ffffff33; position: relative; font-size: 16px; }
+.tg-col.on { border-color: #fff; box-shadow: 0 0 0 3px var(--gold, #f2c14e); }
+.tg-col small { position: absolute; bottom: -12px; left: 50%; transform: translateX(-50%); font-size: 9px; white-space: nowrap; color: #ffe9a8; }
+.tg-feed { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0; }
+
+/* магазин: новые разделы */
+.ex-shop { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 4px 0 12px; }
+.ex-btn { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 12px 6px; border-radius: 16px; border: 1px solid #f2c14e55;
+  background: linear-gradient(150deg, #2a1d4a, #141a33); color: #fff; }
+.ex-btn span { font-size: 26px; } .ex-btn b { font-size: 13px; } .ex-btn small { font-size: 11px; color: #c9cfe3; }
+
+/* рынок */
+.mk-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; max-height: 55vh; overflow-y: auto; }
+.mk-lot { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 14px; background: #ffffff0d; border: 1px solid #ffffff14; }
+.mk-main { flex: 1; min-width: 0; display: flex; flex-direction: column; } .mk-main small { color: #aab3cc; font-size: 11px; }
+.mk-frame { width: 48px !important; height: 48px !important; border-radius: 50%; overflow: hidden; flex: none; }
+
+/* конструктор рамок */
+.cf-prev { display: flex; justify-content: center; padding: 14px 0 18px; }
+.cf-prev .frame-demo { border-radius: 50%; }
+.cf-cols label { flex: 1; display: flex; align-items: center; gap: 8px; font-size: 13px; }
+.cf-cols input[type=color] { width: 54px; height: 40px; border: 0; padding: 0; background: none; }
+.seg.wrap { flex-wrap: wrap; }
+.cf-emo { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; margin: 6px 0 12px; }
+.cf-emo button { height: 40px; border-radius: 10px; border: 1px solid #ffffff22; background: #ffffff0d; font-size: 20px; color: #fff; }
+.cf-emo button.on { border-color: var(--gold, #f2c14e); background: #f2c14e33; }
+.cf-mine { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.cf-item { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px; border-radius: 14px; background: #ffffff0a; }
+.cf-item .frame-demo { border-radius: 50%; }
+
+/* оформление стола */
+.skin-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 10px 0; }
+.skin-cell { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px; border-radius: 14px; border: 1px solid #ffffff22; background: #ffffff0a; color: #fff; }
+.skin-cell.on { border-color: var(--gold, #f2c14e); box-shadow: 0 0 0 2px #f2c14e66; }
+.skin-cell small { color: #c9cfe3; }
+.skin-sw { width: 100%; height: 56px; border-radius: 50%; box-shadow: 0 0 0 4px #5b3517, inset 0 0 20px #000a; }
+
+/* цвета сукна: и на образце, и на столе мафии, и на столах дурака и блота */
+.felt-sw[data-skin=classic], .stage.round .felt[data-skin=classic] { background: radial-gradient(ellipse at 50% 38%, #23885a 0%, #12603a 55%, #0b3f26 100%); }
+.felt-sw[data-skin=royal],   .stage.round .felt[data-skin=royal]   { background: radial-gradient(ellipse at 50% 38%, #7b3fc4 0%, #4a1f86 55%, #24104a 100%); }
+.felt-sw[data-skin=ruby],    .stage.round .felt[data-skin=ruby]    { background: radial-gradient(ellipse at 50% 38%, #c8233f 0%, #86122a 55%, #4a0816 100%); }
+.felt-sw[data-skin=ocean],   .stage.round .felt[data-skin=ocean]   { background: radial-gradient(ellipse at 50% 38%, #1f8ec8 0%, #12608a 55%, #083650 100%); }
+.felt-sw[data-skin=noir],    .stage.round .felt[data-skin=noir]    { background: radial-gradient(ellipse at 50% 38%, #3a3a42 0%, #1c1c22 55%, #08080a 100%); }
+.felt-sw[data-skin=ice],     .stage.round .felt[data-skin=ice]     { background: radial-gradient(ellipse at 50% 38%, #bfe9ff 0%, #6fb6dc 55%, #2c6a8e 100%); }
+.felt-sw[data-skin=xmas],    .stage.round .felt[data-skin=xmas]    { background: radial-gradient(circle at 20% 30%, #fff8 0 2px, transparent 3px) 0 0/26px 26px, radial-gradient(ellipse at 50% 38%, #1f7a4a 0%, #0f4a2c 55%, #5a0c18 100%); }
+.felt-sw[data-skin=gold],    .stage.round .felt[data-skin=gold]    { background: radial-gradient(ellipse at 50% 38%, #f2d36b 0%, #c4901c 55%, #6a4808 100%); }
+.felt-sw[data-skin=neon],    .stage.round .felt[data-skin=neon]    { background: radial-gradient(ellipse at 50% 38%, #2a0a4a 0%, #120626 60%, #05020c 100%); box-shadow: 0 0 0 4px #ff2fd6, 0 0 0 8px #2fe6ff, 0 0 30px #ff2fd6, inset 0 0 40px #2fe6ff55; }
+.felt-sw[data-skin=armenia], .stage.round .felt[data-skin=armenia] { background: linear-gradient(180deg, #d90012 0 33.3%, #0033a0 33.3% 66.6%, #f2a800 66.6%); }
+.durak[data-skin=royal]   { background: radial-gradient(ellipse at 50% 45%, #5a2c96 0%, #2e1458 60%, #130626 100%) !important; }
+.durak[data-skin=ruby]    { background: radial-gradient(ellipse at 50% 45%, #a01c34 0%, #5e0c1e 60%, #26040c 100%) !important; }
+.durak[data-skin=ocean]   { background: radial-gradient(ellipse at 50% 45%, #1a74a6 0%, #0c4466 60%, #041a2a 100%) !important; }
+.durak[data-skin=noir]    { background: radial-gradient(ellipse at 50% 45%, #2e2e36 0%, #141418 60%, #050506 100%) !important; }
+.durak[data-skin=ice]     { background: radial-gradient(ellipse at 50% 45%, #5fa6cc 0%, #2c6a8e 60%, #0e2a3c 100%) !important; }
+.durak[data-skin=xmas]    { background: radial-gradient(circle at 20% 30%, #fff5 0 2px, transparent 3px) 0 0/30px 30px, radial-gradient(ellipse at 50% 45%, #1f6a44 0%, #0e3a24 60%, #3a0810 100%) !important; }
+.durak[data-skin=gold]    { background: radial-gradient(ellipse at 50% 45%, #a8801c 0%, #5e4208 60%, #241802 100%) !important; }
+.durak[data-skin=neon]    { background: radial-gradient(ellipse at 50% 45%, #2a0a4a 0%, #120626 60%, #05020c 100%) !important; box-shadow: inset 0 0 0 3px #ff2fd6, inset 0 0 40px #2fe6ff44; }
+.durak[data-skin=armenia] { background: linear-gradient(180deg, #8a000c 0 33.3%, #002266 33.3% 66.6%, #8a6000 66.6%) !important; }

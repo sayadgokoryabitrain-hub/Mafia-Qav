@@ -1,0 +1,27 @@
+/* ===== ведущий в центре, журнал ведущего, заявки, удобный чат на телефоне ===== */
+.stage.round .tile.center-host { z-index: 3; box-shadow: 0 0 0 2px var(--gold), 0 0 26px #f2c14e66; }
+.banner.mod { display: block; -webkit-line-clamp: unset; overflow: visible; font-size: 14px; line-height: 1.5; }
+.hj { max-height: 62vh; overflow-y: auto; font-size: 15px; line-height: 1.45; margin: 8px 0; overscroll-behavior: contain; }
+.hj-h { position: sticky; top: 0; z-index: 1; background: #111733; font-weight: 800; color: var(--gold); padding: 8px 2px 5px; border-bottom: 1px solid var(--line); margin-top: 4px; }
+.hj-e { padding: 7px 4px; border-bottom: 1px solid #ffffff0f; }
+.hj-e.k-mafia { color: #ff8a96; } .hj-e.k-doctor { color: #7fe0a8; } .hj-e.k-sheriff { color: #8ec5ff; } .hj-e.k-don { color: #ffb36b; }
+.hj-e.k-result { font-weight: 700; } .hj-e.k-vote { color: #e6dcff; } .hj-e.k-nom { color: #ffe9a8; }
+.req-box { border: 1px solid #f2c14e66; background: #2a210855; border-radius: 14px; padding: 8px 10px; margin-bottom: 8px; }
+.req-h { font-weight: 800; color: var(--gold); margin-bottom: 4px; }
+.req { display: flex; align-items: center; gap: 8px; padding: 6px 0; border-top: 1px solid #ffffff12; }
+.req b { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.req .btn { min-height: 38px; }
+.feed-head { display: none; }
+@media (max-width: 999px) {
+  .feed { font-size: 14px; }
+  .feed-wrap { max-height: 104px; }
+  .feed-wrap.open { position: fixed; left: 0; right: 0; bottom: 0; margin: 0; z-index: 60; max-height: none; height: min(74vh, 620px);
+    border-radius: 18px 18px 0 0; box-shadow: 0 -12px 40px #000c; padding-bottom: var(--safe-b); background: #0e1428; }
+  .feed-wrap.open .feed-head { display: flex; align-items: center; justify-content: space-between; padding: 8px 10px 8px 16px; border-bottom: 1px solid var(--line); font-size: 16px; }
+  .feed-wrap.open .feed { font-size: 15px; line-height: 1.5; padding: 10px 16px; }
+  .feed-wrap.open .chat-form { padding: 8px 10px; }
+  .feed-wrap.open .chat-form input { font-size: 16px; padding: 12px 14px; }
+  .feed-wrap.open .chat-form .btn { min-width: 54px; min-height: 46px; font-size: 18px; }
+  .actions .btn { min-height: 52px; font-size: 16px; }
+  .banner { font-size: 14px; }
+}

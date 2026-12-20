@@ -1,0 +1,20 @@
+{
+  "id": "/",
+  "name": "Mafia QAV — мафия с камерами",
+  "short_name": "Mafia QAV",
+  "description": "Классическая мафия с видеокамерами: столы, турниры, кланы, новогодний ивент.",
+  "lang": "ru",
+  "start_url": "/?source=app",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait",
+  "background_color": "#070b1a",
+  "theme_color": "#070b1a",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

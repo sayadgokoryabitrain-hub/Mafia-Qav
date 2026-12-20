@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "fun.mafiaqav.app",
+        "sha256_cert_fingerprints": ["91:31:E7:01:2C:37:55:A3:20:84:36:D8:85:10:D0:EF:78:2E:EC:10:F0:56:42:40:4B:8F:03:AC:5F:AE:FD:C1"]
+      }
+    }]

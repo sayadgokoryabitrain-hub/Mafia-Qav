@@ -1,0 +1,73 @@
+/* Mafia QAV — «Цари Армении» */
+.ke-badge { display: inline-flex; vertical-align: -3px; margin-left: 3px; flex: none; cursor: pointer; filter: drop-shadow(0 0 2px rgba(245, 197, 66, .5)); }
+.ke-badge svg { display: block; }
+
+.kg-hero { margin: 8px 0 14px; padding: 16px; border-radius: 18px; border: 1px solid #f5c54266;
+  background: radial-gradient(120% 140% at 0% 0%, #6b1a2a 0%, #2a0c1a 45%, #120a1e 100%); box-shadow: 0 8px 30px #0006, inset 0 0 30px #f5c54214; }
+.kg-hero-t { font-size: 22px; font-weight: 800; color: #ffe39a; letter-spacing: .3px; text-shadow: 0 2px 8px #000; }
+.kg-hero-s { margin-top: 6px; font-size: 13px; color: #e9dcc7; line-height: 1.4; }
+.kg-prog { position: relative; margin-top: 12px; height: 22px; border-radius: 11px; background: #0007; overflow: hidden; border: 1px solid #f5c54255; }
+.kg-prog i { position: absolute; inset: 0 auto 0 0; background: linear-gradient(90deg, #b8860b, #f5c542, #ffe9a3); }
+.kg-prog span { position: relative; display: block; text-align: center; line-height: 22px; font-size: 12px; font-weight: 700; color: #fff; text-shadow: 0 1px 2px #000; }
+
+.kg-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding-bottom: 20px; }
+.kg-card { position: relative; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 16px 8px 12px; border-radius: 16px; text-align: center; color: #fff;
+  border: 1px solid #f5c54240; background: linear-gradient(180deg, color-mix(in srgb, var(--kbg) 55%, #000) 0%, #0d0b16 100%); box-shadow: 0 4px 16px #0005; }
+.kg-card.legend { grid-column: 1 / -1; border-color: #ffd54a; box-shadow: 0 0 22px #ffd54a33, 0 4px 16px #0006; }
+.kg-card.locked .kg-av { filter: grayscale(.85) brightness(.75); }
+.kg-card.ready { border-color: #ffd54a; box-shadow: 0 0 16px #ffd54a66; }
+@keyframes kgPulse { 0%, 100% { box-shadow: 0 0 0 #ffd54a00; } 50% { box-shadow: 0 0 18px #ffd54a88; } }
+.kg-av { position: relative; display: inline-block; width: 64px; height: 64px; border-radius: 50%; margin: 6px 0 4px; }
+.kg-av.big { width: 84px; height: 84px; }
+.kg-av svg, .kg-av img { width: 100%; height: 100%; border-radius: 50%; display: block; }
+.kg-emb { position: absolute; top: 8px; right: 8px; }
+.kg-emb .ke-badge { margin: 0; }
+.kg-nm { font-size: 14px; color: #ffe39a; margin-top: 4px; }
+.kg-tt { font-size: 11px; color: #e6cfa8; font-style: italic; }
+.kg-task { font-size: 11px; color: #c9c3d6; min-height: 28px; line-height: 1.25; margin-top: 2px; }
+.kg-bar { width: 100%; height: 6px; border-radius: 3px; background: #ffffff1a; overflow: hidden; margin-top: 4px; }
+.kg-bar i { display: block; height: 100%; background: #f5c542; border-radius: 3px; }
+.kg-card small:last-child { font-size: 11px; color: #bbb; }
+.kg-st { margin-top: 6px; font-size: 12px; padding: 4px 10px; border-radius: 999px; background: #ffffff14; color: #cfe9c0; }
+.kg-st.on { background: #f5c54233; color: #ffe39a; }
+.kg-st.ready { background: linear-gradient(135deg, #f5c542, #b8860b); color: #2a1600; }
+
+.kg-banner { display: flex; align-items: center; gap: 10px; width: 100%; margin: 12px 0 6px; padding: 12px; border-radius: 16px; text-align: left; color: #fff;
+  border: 1px solid #f5c54277; background: linear-gradient(120deg, #5a1424, #2a0c1a 55%, #1a1030); box-shadow: inset 0 0 24px #f5c5421a; }
+.kg-bn-embs { display: flex; }
+.kg-bn-embs .ke-badge { margin-left: -8px; filter: drop-shadow(0 2px 4px #000); }
+.kg-bn-embs .ke-badge:first-child { margin-left: 0; }
+.kg-bn-t { flex: 1; display: flex; flex-direction: column; gap: 2px; }
+.kg-bn-t b { color: #ffe39a; font-size: 15px; }
+.kg-bn-t small { color: #e6d8c2; font-size: 12px; }
+.kg-banner i { font-style: normal; font-size: 24px; color: #f5c542; }
+
+.kg-detail { display: flex; flex-direction: column; gap: 8px; }
+.kg-d-top { display: flex; align-items: center; justify-content: center; gap: 22px; padding: 14px 0 6px; margin: -6px -6px 0; border-radius: 14px;
+  background: radial-gradient(80% 120% at 50% 0%, color-mix(in srgb, var(--kbg) 70%, #000) 0%, transparent 80%); }
+.kg-d-emb .ke-badge { margin: 0; filter: drop-shadow(0 0 10px #f5c54277); }
+.kg-d-name { text-align: center; font-size: 22px; font-weight: 800; color: #ffe39a; }
+.kg-d-title { text-align: center; font-size: 13px; color: #e6cfa8; font-style: italic; margin-top: -4px; }
+.kg-d-origin { font-size: 13px; padding: 8px 10px; border-radius: 10px; background: #f5c54214; border: 1px solid #f5c54233; line-height: 1.4; }
+.kg-d-story { max-height: 42vh; overflow-y: auto; padding-right: 4px; }
+.kg-d-story p { margin: 0 0 8px; font-size: 14px; line-height: 1.5; color: #ece6f2; }
+.kg-d-story p:first-letter { font-size: 1.5em; font-weight: 800; color: #f5c542; }
+.kg-d-task { font-size: 13px; color: #cfc6dc; }
+.kg-need small { font-size: 12px; color: #bbb; }
+.kg-won { text-align: center; font-weight: 800; color: #2a1600; background: linear-gradient(135deg, #ffe9a3, #f5c542, #b8860b); padding: 8px; border-radius: 10px; animation: kgPop .5s ease; }
+@keyframes kgPop { 0% { transform: scale(.6); opacity: 0; } 70% { transform: scale(1.06); } 100% { transform: scale(1); opacity: 1; } }
+.kg-detail .row { display: flex; gap: 8px; }
+.kg-detail .row .btn { flex: 1; }
+
+.kg-row { margin-top: 10px; }
+.kg-row-list { display: flex; flex-wrap: wrap; gap: 8px; }
+.kg-row-list .ke-badge { margin: 0; }
+
+/* значки в уголках карточки камеры всегда стоят ровно (сами уголки зеркалятся) */
+.td-c .kup { transform-box: fill-box; transform-origin: center; }
+.td-tr .kup { transform: scaleX(-1); }
+.td-bl .kup { transform: scaleY(-1); }
+.td-br .kup { transform: scale(-1, -1); }
+
+/* эмблема мягко светится (без анимации — телефон не греется) */
+.ke-badge { filter: drop-shadow(0 0 2.5px rgba(255, 214, 102, .85)); }
